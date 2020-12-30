@@ -1,0 +1,1 @@
+可以使用QAxObject调用Execl服务程序实现
