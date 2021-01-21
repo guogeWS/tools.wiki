@@ -1,3 +1,10 @@
+## 相关网站：         
+* http://mina.apache.org/ftpserver-project/ftpserver_commands.html         
+* http://javadox.com/org.apache.ftpserver/ftpserver-core/1.0.5/org/apache/ftpserver/listener/ListenerFactory.html
+* http://javadox.com/org.apache.ftpserver/ftpserver-core/1.0.5/org/apache/ftpserver/DataConnectionConfigurationFactory.html#setPassivePorts(java.lang.String)
+
+## 中文简要说明：
+
 FTP协议采用一系列简单的协议来完成文件传输的各种任务，在发送命令的时候，总是在命令的最后加上一个回车换行符，在VB中可以用“vbcrlf”来实现，vc中以“/r/n”表示。以下的命令是从Postel和Reynolds所著的RFC 929修改而来，如果读者想查看详细内容，可以参见英文版RFC 929。注意以下出现地标志符CRLF表示的是回车符号，即相当于VC中的“/r/n”。
 
 1.  ABOT（Abort，中止）命令
