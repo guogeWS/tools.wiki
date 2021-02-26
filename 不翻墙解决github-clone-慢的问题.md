@@ -1,0 +1,2 @@
+使用github的镜像网站进行访问，github.com.cnpmjs.org，我们将原本的网站中的github.com 进行替换。               
+例如：https://github.com/ArduPilot/ardupilot.git 替换为 https://github.com.cnpmjs.org/ArduPilot/ardupilot.git          
