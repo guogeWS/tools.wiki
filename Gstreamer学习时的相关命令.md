@@ -1,5 +1,7 @@
 # ubuntu下安装方法
 sudo apt-get install libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc gstreamer1.0-tools
+#tee 多分支的使用方法
+gst-launch-1.0 -vvv v4l2src device=/dev/video1 ! video/x-h264,framerate=25/1 ,width=1920,height=1080! h264parse  ! rtph264pay ! tee name=t ! queue ! udpsink host=192.168.1.5 port=7000 t. ! queue ! udpsink host=192.168.1.5 port=5600
 # 一些测试命令
 
 gst-launch-1.0 v4l2src ! queue ! x264enc ! tcpserversink host=192.168.1.126 port=1234
