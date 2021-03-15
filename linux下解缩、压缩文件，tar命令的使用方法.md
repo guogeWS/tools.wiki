@@ -1,3 +1,4 @@
+# tar压缩、解压
 压缩
 
 `tar –cvf jpg.tar *.jpg` //将目录里所有jpg文件打包成tar.jpg
@@ -31,3 +32,12 @@
 6、*.Z 用 uncompress 解压
 
 7、*.tar.Z 用tar –xZf 解压
+# zip压缩、解压
+压缩
+
+`zip -r mydata.zip mydata` //将mydata文件夹压缩为mydata.zip
+
+解压
+
+`unzip mydata.zip -d mydatabak` //将mydata.zip解压到mydatabak文件夹
+
