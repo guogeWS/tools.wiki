@@ -5,6 +5,10 @@ gst-launch-1.0 -vvv v4l2src device=/dev/video1 ! video/x-h264,framerate=25/1 ,wi
 参考连接 https://zcwlwen.github.io/2018/12/14/GStreamer%E4%BD%BF%E7%94%A8tee%E5%88%9B%E5%BB%BA%E5%88%86%E6%94%AF/
 # 查询已连接的设备
 `gst-device-monitor-1.0`
+# 英伟达 jetson nano
+## h264解码、编码
+omxh264enc   omxh264dec
+
 # 一些测试命令
 
 gst-launch-1.0 v4l2src ! queue ! x264enc ! tcpserversink host=192.168.1.126 port=1234
