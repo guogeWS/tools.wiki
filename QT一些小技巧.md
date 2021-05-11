@@ -10,5 +10,5 @@
      `};`                          
   `#pragma pack(pop)   //退出`    
 6.QProcess中使用sudo的方法：`sh -c "echo 当前用户密码 | sudo -S 你的命令"`
-
+7.QProcess在windows中调用cmd.exe执行程序：`process.start("cmd.exe", QStringList() << "/c" << "调用程序的完整绝对路径");`            
                
