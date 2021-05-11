@@ -8,6 +8,7 @@
   `#pragma pack(1)     //设定为1字节对齐`              
      `struct test{`                     
      `};`                          
-  `#pragma pack(pop)   //退出`                     
+  `#pragma pack(pop)   //退出`    
+6.QProcess中使用sudo的方法：`sh -c "echo 当前用户密码 | sudo -S 你的命令"`
 
                
