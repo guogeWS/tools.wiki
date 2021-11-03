@@ -1,1 +1,0 @@
-1.运行状态查询指令 `tegrastats`，可以查看当前GPU的运行状态，相关资料参考https://docs.nvidia.com/jetson/l4t/index.html#page/Tegra%2520Linux%2520Driver%2520Package%2520Development%2520Guide%2FAppendixTegraStats.html%23wwpID0E4HA
