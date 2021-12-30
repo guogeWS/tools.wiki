@@ -12,7 +12,8 @@ gst-inspect-1.0 | grep sink
 omxh264enc   omxh264dec 
 ## h265解码、编码
 omxh265enc   omxh265dec 
-## 
+## 测试用的sink
+aasink 
 
 # 一些测试命令
 
@@ -229,10 +230,10 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, format=YUY2,framerate=2
 
 while true ; do ping -c 2 192.168.168.223 > /dev/null 2>&1 ; if [ $? -eq 0 ]; then gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, format=YUY2,framerate=25/1,width=640,height=480 ! videoconvert ! video/x-raw,format=I420,framerate=25/1 ,width=640,height=480 ! x264enc speed-preset=1 byte-stream=true ! rtph264pay ! udpsink host=192.168.168.223 port=5600 ; else echo nononono ;fi; sleep 2s ; done;
 
-#OPENCV中使用GStreamer搭建RTSP视频流服务器
-1.安装 v4l2loopback，参考链接
-`cv::VideoWriter("appsrc ! videoconvert ! video/x-raw,format=BGRx ! identity drop-allocation=true ! v4l2sink device=/dev/video1", 0, fps, cv::Size(width, height));`
-1. `./test-launch "v4l2src device=/dev/video1 ! nvvidconv ! nvv4l2h265enc ! h265parse ! rtph265pay name=pay0 pt=96 config-interval=1 "`
+# OPENCV中使用GStreamer搭建RTSP视频流服务器
+1.安装 v4l2loopback,使用命令`cv::VideoWriter("appsrc ! videoconvert ! video/x-raw,format=BGRx ! tee ! v4l2sink device=/dev/video1", 0, 30, cv::Size(1280, 720));`将opencv中合成的视频输出到虚拟摄像头video1中                   
+2. 安装  test-launch 调用命令`./test-launch "v4l2src device=/dev/video1 ! video/x-raw,format=I420,framerate=30/1,width=1280,height=720 ! omxh264enc ! video/x-h264,stream-format=byte-stream,width=1280,height=1280,framerate=30/1 ! rtph264pay name=pay0 pt=96 config-interval=1 "`,利用Video1建立RTSP视频流，参考链接https://devtalk.nvidia.com/default/topic/1018689/jetson-tx2/vlc-playing-gstreamer-flow/post/5187270/#5187270             
+ 
 
 
 
