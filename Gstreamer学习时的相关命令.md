@@ -1,13 +1,18 @@
-# ubuntu下安装方法
+# ubuntu下安装方法及相关组件
 sudo apt-get install libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc gstreamer1.0-tools
 # tee 多分支的使用方法
 gst-launch-1.0 -vvv v4l2src device=/dev/video1 ! video/x-h264,framerate=25/1 ,width=1920,height=1080! h264parse  ! rtph264pay ! tee name=t ! queue ! udpsink host=192.168.1.5 port=7000 t. ! queue ! udpsink host=192.168.1.5 port=5600                     
 参考连接 https://zcwlwen.github.io/2018/12/14/GStreamer%E4%BD%BF%E7%94%A8tee%E5%88%9B%E5%BB%BA%E5%88%86%E6%94%AF/
 # 查询已连接的设备
-`gst-device-monitor-1.0`
+`gst-device-monitor-1.0` `gst-inspect-1.0 nvcamerasrc`
+## 查询可用的输出sink
+gst-inspect-1.0 | grep sink
 # 英伟达 jetson nano
 ## h264解码、编码
-omxh264enc   omxh264dec
+omxh264enc   omxh264dec 
+## h265解码、编码
+omxh265enc   omxh265dec 
+## 
 
 # 一些测试命令
 
@@ -223,6 +228,11 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, format=YUY2,framerate=2
 
 
 while true ; do ping -c 2 192.168.168.223 > /dev/null 2>&1 ; if [ $? -eq 0 ]; then gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, format=YUY2,framerate=25/1,width=640,height=480 ! videoconvert ! video/x-raw,format=I420,framerate=25/1 ,width=640,height=480 ! x264enc speed-preset=1 byte-stream=true ! rtph264pay ! udpsink host=192.168.168.223 port=5600 ; else echo nononono ;fi; sleep 2s ; done;
+
+#OPENCV中使用GStreamer搭建RTSP视频流服务器
+1.安装 v4l2loopback，参考链接
+`cv::VideoWriter("appsrc ! videoconvert ! video/x-raw,format=BGRx ! identity drop-allocation=true ! v4l2sink device=/dev/video1", 0, fps, cv::Size(width, height));`
+1. `./test-launch "v4l2src device=/dev/video1 ! nvvidconv ! nvv4l2h265enc ! h265parse ! rtph265pay name=pay0 pt=96 config-interval=1 "`
 
 
 
