@@ -88,7 +88,8 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, format=YUY2,framerate=2
 `done;`              
 # OPENCV中使用GStreamer搭建RTSP视频流服务器
 1.安装 v4l2loopback,使用命令`cv::VideoWriter("appsrc ! videoconvert ! video/x-raw,format=BGRx ! tee ! v4l2sink device=/dev/video1", 0, 30, cv::Size(1280, 720));`将opencv中合成的视频输出到虚拟摄像头video1中                   
-2. 安装  test-launch 调用命令`./test-launch "v4l2src device=/dev/video1 ! video/x-raw,format=I420,framerate=30/1,width=1280,height=720 ! omxh264enc ! video/x-h264,stream-format=byte-stream,width=1280,height=1280,framerate=30/1 ! rtph264pay name=pay0 pt=96 config-interval=1 "`,利用Video1建立RTSP视频流，参考链接https://devtalk.nvidia.com/default/topic/1018689/jetson-tx2/vlc-playing-gstreamer-flow/post/5187270/#5187270             
+2. 安装  test-launch 调用命令`./test-launch "v4l2src device=/dev/video1 ! video/x-raw,format=I420,framerate=30/1,width=1280,height=720 ! omxh264enc ! video/x-h264,stream-format=byte-stream,width=1280,height=1280,framerate=30/1 ! rtph264pay name=pay0 pt=96 config-interval=1 "`,利用Video1建立RTSP视频流，参考链接https://devtalk.nvidia.com/default/topic/1018689/jetson-tx2/vlc-playing-gstreamer-flow/post/5187270/#5187270           
+3.参考链接 https://forums.developer.nvidia.com/t/how-to-generate-rtsp-stream-with-gstreamer-in-tx2/75876/3                
  
 
 
