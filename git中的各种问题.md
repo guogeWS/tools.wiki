@@ -6,4 +6,7 @@ git submodule update --init --recursive
 # 出现下载失败
 可以尝试取消代理
 `git config --global --unset http.proxy`
-`git config --global --unset https.proxy    `
+`git config --global --unset https.proxy`             
+设置代理
+git config --global https.proxy 'http://127.0.0.1:1080'
+git config --global https.proxy 'https://127.0.0.1:1080'
