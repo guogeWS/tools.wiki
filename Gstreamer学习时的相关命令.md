@@ -5,6 +5,8 @@ sudo apt-get install libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-pl
 # tee 多分支的使用方法
 gst-launch-1.0 -vvv v4l2src device=/dev/video1 ! video/x-h264,framerate=25/1 ,width=1920,height=1080! h264parse  ! rtph264pay ! tee name=t ! queue ! udpsink host=192.168.1.5 port=7000 t. ! queue ! udpsink host=192.168.1.5 port=5600                     
 参考连接 https://zcwlwen.github.io/2018/12/14/GStreamer%E4%BD%BF%E7%94%A8tee%E5%88%9B%E5%BB%BA%E5%88%86%E6%94%AF/
+# 使用技巧     
+在各类sink输出的时候最好在结尾加入 `sync=false`,可以有效的减少延时                
 # 查询已连接的设备
 `gst-device-monitor-1.0` `gst-inspect-1.0 nvcamerasrc`
 ## 查询可用的输出sink
